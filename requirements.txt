@@ -1,0 +1,20 @@
+# Dependencias OPCIONALES, solo para los ejemplos avanzados del Módulo 06.
+# Los módulos 01-05 usan únicamente la biblioteca estándar de Python.
+#
+# Instálalas con:  pip install -r requirements.txt
+
+# Grafos de conocimiento / web semántica (RDF + SPARQL)
+rdflib>=7.0
+
+# Embeddings y búsqueda semántica
+sentence-transformers>=3.0
+
+# Base de datos vectorial ligera para empezar
+chromadb>=0.5
+
+# Herramientas modernas de desarrollo (Módulo 05)
+ruff>=0.6
+
+# Datos y reportes contables para PYMES (Módulo 07)
+pandas>=2.0
+openpyxl>=3.1

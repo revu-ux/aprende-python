@@ -1,0 +1,27 @@
+name: CI
+
+# Comprueba que todos los ejemplos compilan y que el estilo es correcto.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comprobar que los ejemplos compilan
+        run: python -m py_compile ejemplos/*.py
+
+      - name: Linter y formato con Ruff
+        run: |
+          pip install ruff
+          ruff check ejemplos/
+          ruff format --check ejemplos/
